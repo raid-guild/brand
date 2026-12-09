@@ -1,6 +1,6 @@
 {
   "name": "@raidguild/brand-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installable RaidGuild brand tokens, reign data, theme runtime, and UI components.",
   "license": "MIT",
   "type": "module",

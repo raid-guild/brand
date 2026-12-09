@@ -128,7 +128,11 @@
   --font-mazius-display: "Mazius Display";
   --font-eb-garamond: "EB Garamond";
   --font-ubuntu-mono: "Ubuntu Mono";
-  --font-display: var(--font-mazius-display);
-  --font-body: var(--font-eb-garamond);
-  --font-mono: var(--font-ubuntu-mono);
+  --brand-font-display: var(--font-venture-beyond);
+  --brand-font-body: var(--font-ubuntu);
+  --brand-font-mono: var(--font-ubuntu-mono);
+  --brand-font-retalic: var(--font-venture-beyond-retalic);
+  --font-display: var(--brand-font-display);
+  --font-body: var(--brand-font-body);
+  --font-mono: var(--brand-font-mono);
 }

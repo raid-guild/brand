@@ -3,7 +3,7 @@ import { COMPONENTS } from "./components";
 import { PRACTICES } from "./practices";
 import { TYPOGRAPHY } from "./typography";
 
-const suedePalette = {
+export const suedePalette = {
   "--moloch-100": "#f1efee",
   "--moloch-200": "#efc5bb",
   "--moloch-300": "#e39b8b",
@@ -32,7 +32,7 @@ const suedePalette = {
   "--neutral-black": "#0d0d0d",
 };
 
-const suedeSemantic = {
+export const suedeSemantic = {
   "--background": "var(--scroll-100)",
   "--foreground": "var(--moloch-800)",
   "--card": "var(--scroll-100)",
@@ -90,9 +90,9 @@ const logoFiles = Object.keys(logoDescriptions);
 const brandSystemSource = {
   release: {
     schemaVersion: "1.0.0",
-    brandVersion: "2026.11.0",
-    generatedAt: "2026-11-19T00:00:00.000Z",
-    sourceRevision: "feat/versioned-brand-reigns@554fdad",
+    brandVersion: "2026.12.0",
+    generatedAt: "2026-12-09T00:00:00.000Z",
+    sourceRevision: "website/main@5509724977b16701cb3824097330dc438b74a808",
     compatibility: {
       minimumSchemaVersion: "1.0.0",
       deprecatedBefore: null,
@@ -114,13 +114,33 @@ const brandSystemSource = {
   reignStorageKey: "raidguild-brand-reign",
   baseTokens: {
     "--radius": "0.625rem",
-    ...suedePalette,
-    ...suedeSemantic,
-    "--reign-ink": "#29100a",
-    "--reign-deep": "#29100a",
-    "--reign-field": "#f9f7e7",
-    "--reign-signal": "#bd482d",
-    "--reign-highlight": "#534a13",
+    "--brand-font-display": "'Venture Beyond Extended', 'Venture Beyond', system-ui, sans-serif",
+    "--brand-font-body": "'Ubuntu', sans-serif",
+    "--brand-font-mono": "'Ubuntu Mono', monospace",
+    "--brand-font-retalic": "'Venture Beyond Retalic Extended', 'Venture Beyond Retalic', system-ui, sans-serif",
+    "--font-display": "var(--brand-font-display)", "--font-body": "var(--brand-font-body)", "--font-mono": "var(--brand-font-mono)", "--font-retalic": "var(--brand-font-retalic)",
+    "--font-afacad": "'Afacad Flux', sans-serif",
+    "--font-ubuntu": "'Ubuntu', sans-serif",
+    "--font-venture-beyond": "'Venture Beyond Extended', 'Venture Beyond', system-ui, sans-serif",
+    "--font-venture-beyond-retalic": "'Venture Beyond Retalic Extended', 'Venture Beyond Retalic', system-ui, sans-serif",
+    "--font-mazius-display": "'Mazius Display', serif",
+    "--font-eb-garamond": "'EB Garamond', serif",
+    "--font-ubuntu-mono": "'Ubuntu Mono', monospace",
+    "--moloch-100": "#e7f4f3", "--moloch-200": "#b8e0df", "--moloch-300": "#78c5c3", "--moloch-400": "#ee709a",
+    "--moloch-500": "#ee3c78", "--moloch-600": "#b84067", "--moloch-700": "#315654", "--moloch-800": "#102d2c",
+    "--scroll-100": "#efe9d7", "--scroll-200": "#e5dfc8", "--scroll-300": "#d7e34d", "--scroll-400": "#c7d13f",
+    "--scroll-500": "#9fa82f", "--scroll-600": "#667325", "--scroll-700": "#102d2c", "--scroll-800": "#071c1d",
+    "--neutral-100": "#e7eeea", "--neutral-200": "#cbd9d3", "--neutral-300": "#a7bdb7", "--neutral-400": "#799590",
+    "--neutral-500": "#58746f", "--neutral-600": "#3e5d59", "--neutral-700": "#274440", "--neutral-800": "#102d2c",
+    "--neutral-white": "#fffdf5", "--neutral-black": "#060609",
+    "--background": "#efe9d7", "--foreground": "#102d2c", "--card": "#f5f0e2", "--card-foreground": "#102d2c",
+    "--popover": "#f5f0e2", "--popover-foreground": "#102d2c", "--primary": "#ee3c78", "--primary-foreground": "#071c1d",
+    "--secondary": "#b8e0df", "--secondary-foreground": "#102d2c", "--muted": "#e2e9df", "--muted-foreground": "#3e5d59",
+    "--accent": "#d7e34d", "--accent-foreground": "#102d2c", "--destructive": "#b84031", "--border": "#9db2ac", "--input": "#9db2ac", "--ring": "#ee3c78",
+    "--chart-1": "#ee3c78", "--chart-2": "#78c5c3", "--chart-3": "#d7e34d", "--chart-4": "#b84031", "--chart-5": "#102d2c",
+    "--sidebar": "#efe9d7", "--sidebar-foreground": "#102d2c", "--sidebar-primary": "#ee3c78", "--sidebar-primary-foreground": "#efe9d7",
+    "--sidebar-accent": "#b8e0df", "--sidebar-accent-foreground": "#102d2c", "--sidebar-border": "#9db2ac", "--sidebar-ring": "#ee3c78",
+    "--reign-ink": "#102d2c", "--reign-deep": "#102d2c", "--reign-field": "#b8e0df", "--reign-signal": "#ee3c78", "--reign-highlight": "#d7e34d",
   },
   reigns: [
     {
@@ -133,12 +153,12 @@ const brandSystemSource = {
       summary: "A Moebius-influenced system of deep teal, cyan, parchment, coral, and acid lime, built around expansive editorial type and speculative-world imagery.",
       direction: "Moebius-influenced speculative worlds, uppercase Venture Beyond with native Retalic accents, Ubuntu body copy, spatial composition, and cinematic motion.",
       sourceLabel: "Venture Beyond redesign",
-      sourceUrl: "https://github.com/raid-guild/website/tree/review/venture-beyond-redesign",
+      sourceUrl: "https://github.com/raid-guild/website/tree/5509724977b16701cb3824097330dc438b74a808",
       contributionNote: "Stewarded by Louchi and made real through the work, critique, and adoption of many Guild contributors.",
       palette: [
         { name: "Ink", value: "#102d2c", role: "Canonical dark ink" },
-        { name: "Navy", value: "#191e4e", role: "Night canvas and day headings" },
-        { name: "Deep Teal", value: "#0a292b", role: "Immersive surface" },
+        { name: "Navy", value: "#191e4e", role: "Night canvas" },
+        { name: "Night Surface", value: "#252a61", role: "Raised night surface" },
         { name: "Cyan", value: "#b8e0df", role: "Open field" },
         { name: "Parchment", value: "#efe9d7", role: "Primary canvas" },
         { name: "Coral", value: "#ee3c78", role: "Signal and action" },
@@ -146,7 +166,7 @@ const brandSystemSource = {
       ],
       tokens: {
         "--font-display": "'Venture Beyond Extended', 'Venture Beyond', system-ui, sans-serif", "--font-retalic": "'Venture Beyond Retalic Extended', 'Venture Beyond Retalic', system-ui, sans-serif", "--font-body": "'Ubuntu', sans-serif",
-        "--reign-navy": "#191e4e",
+        "--reign-navy": "#191e4e", "--brand-font-display": "'Venture Beyond Extended', 'Venture Beyond', system-ui, sans-serif", "--brand-font-body": "'Ubuntu', sans-serif", "--brand-font-mono": "'Ubuntu Mono', monospace", "--brand-font-retalic": "'Venture Beyond Retalic Extended', 'Venture Beyond Retalic', system-ui, sans-serif",
         "--moloch-100": "#e7f4f3", "--moloch-200": "#b8e0df", "--moloch-300": "#78c5c3", "--moloch-400": "#ee709a",
         "--moloch-500": "#ee3c78", "--moloch-600": "#b84067", "--moloch-700": "#315654", "--moloch-800": "#0a292b",
         "--scroll-100": "#efe9d7", "--scroll-200": "#e5dfc8", "--scroll-300": "#d7e34d", "--scroll-400": "#c7d13f",
@@ -155,21 +175,21 @@ const brandSystemSource = {
         "--neutral-500": "#58746f", "--neutral-600": "#3e5d59", "--neutral-700": "#274440", "--neutral-800": "#102d2c",
         "--neutral-white": "#fffdf5", "--neutral-black": "#060609",
         "--background": "var(--scroll-100)", "--foreground": "var(--scroll-700)", "--card": "#f5f0e2", "--card-foreground": "var(--scroll-700)",
-        "--popover": "#f5f0e2", "--popover-foreground": "var(--scroll-700)", "--primary": "var(--moloch-500)", "--primary-foreground": "var(--scroll-100)",
+        "--popover": "#f5f0e2", "--popover-foreground": "var(--scroll-700)", "--primary": "var(--moloch-500)", "--primary-foreground": "#071c1d",
         "--secondary": "var(--moloch-200)", "--secondary-foreground": "var(--scroll-700)", "--muted": "#e2e9df", "--muted-foreground": "#3e5d59",
         "--accent": "var(--scroll-300)", "--accent-foreground": "var(--scroll-700)", "--destructive": "#b84031", "--border": "#9db2ac", "--input": "#9db2ac", "--ring": "var(--moloch-500)",
         "--chart-1": "var(--moloch-500)", "--chart-2": "var(--moloch-300)", "--chart-3": "var(--scroll-300)", "--chart-4": "#b84031", "--chart-5": "var(--scroll-700)",
         "--sidebar": "var(--scroll-100)", "--sidebar-foreground": "var(--scroll-700)", "--sidebar-primary": "var(--moloch-500)", "--sidebar-primary-foreground": "var(--scroll-100)",
         "--sidebar-accent": "var(--moloch-200)", "--sidebar-accent-foreground": "var(--scroll-700)", "--sidebar-border": "#9db2ac", "--sidebar-ring": "var(--moloch-500)",
-        "--reign-ink": "#102d2c", "--reign-deep": "#0a292b", "--reign-field": "#b8e0df", "--reign-signal": "#ee3c78", "--reign-highlight": "#d7e34d",
+        "--reign-ink": "#102d2c", "--reign-deep": "#102d2c", "--reign-field": "#b8e0df", "--reign-signal": "#ee3c78", "--reign-highlight": "#d7e34d",
       },
       darkTokens: {
         "--background": "#191e4e", "--foreground": "#efe9d7", "--card": "#252a61", "--card-foreground": "#efe9d7",
-        "--popover": "#191e4e", "--popover-foreground": "#efe9d7", "--primary": "#ee3c78", "--primary-foreground": "#efe9d7",
+        "--popover": "#191e4e", "--popover-foreground": "#efe9d7", "--primary": "#ee3c78", "--primary-foreground": "#071c1d",
         "--secondary": "#173c4d", "--secondary-foreground": "#f1edde", "--muted": "#163949", "--muted-foreground": "#b8e0df",
-        "--accent": "#8fe3ef", "--accent-foreground": "#071722", "--border": "#3e5d68", "--input": "#3e5d68", "--ring": "#8fe3ef",
+        "--accent": "#b8e0df", "--accent-foreground": "#071722", "--border": "#3e5d68", "--input": "#3e5d68", "--ring": "#b8e0df",
         "--sidebar": "#06141f", "--sidebar-foreground": "#efe9d7", "--sidebar-accent": "#173c4d", "--sidebar-accent-foreground": "#f1edde",
-        "--sidebar-border": "#3e5d68", "--sidebar-ring": "#8fe3ef", "--reign-deep": "#06141f", "--reign-field": "#efe9d7", "--reign-highlight": "#8fe3ef",
+        "--sidebar-border": "#3e5d68", "--sidebar-ring": "#b8e0df", "--reign-deep": "#06141f", "--reign-field": "#efe9d7", "--reign-highlight": "#b8e0df",
       },
       appearances: {
         light: {
@@ -188,7 +208,7 @@ const brandSystemSource = {
             { name: "Night Sky", value: "#191e4e", role: "Primary moonlit field" },
             { name: "Night Depth", value: "#191e4e", role: "Deep section and overlay surface" },
             { name: "Night Surface", value: "#252a61", role: "Raised moonlit surface" },
-            { name: "Moon Cyan", value: "#8fe3ef", role: "Luminous wayfinding and focus" },
+            { name: "Moon Cyan", value: "#b8e0df", role: "Luminous wayfinding and focus" },
             { name: "Moon Parchment", value: "#efe9d7", role: "Primary night text" },
             { name: "Night Coral", value: "#a72d68", role: "Atmospheric signal field" },
           ],
@@ -231,6 +251,8 @@ const brandSystemSource = {
         { name: "Neutral Black", value: "#0d0d0d", role: "Canonical mark" },
       ],
       tokens: {
+        ...suedePalette, ...suedeSemantic,
+        "--brand-font-display": "'Mazius Display', serif", "--brand-font-body": "'EB Garamond', serif", "--brand-font-mono": "'Ubuntu Mono', monospace", "--brand-font-retalic": "'Mazius Display', serif",
         "--reign-ink": "#29100a", "--reign-deep": "#29100a", "--reign-field": "#f9f7e7", "--reign-signal": "#bd482d", "--reign-highlight": "#534a13",
       },
       typography: { display: "Mazius Display", body: "EB Garamond", mono: "Ubuntu Mono" },
@@ -254,6 +276,7 @@ const brandSystemSource = {
         { name: "Secondary", value: "#f9f7e7", role: "Canvas and contrast" },
       ],
       tokens: {
+        "--brand-font-display": "'RG Alchemion', Arial, sans-serif", "--brand-font-body": "'RG Fratelli', Arial, sans-serif", "--brand-font-mono": "'Ubuntu Mono', monospace", "--brand-font-retalic": "'RG Alchemion', Arial, sans-serif",
         "--moloch-100": "#f4ded7", "--moloch-200": "#e6b7a9", "--moloch-300": "#d78d76", "--moloch-400": "#c76548",
         "--moloch-500": "#a8452c", "--moloch-600": "#813420", "--moloch-700": "#542116", "--moloch-800": "#29100a",
         "--scroll-100": "#f9f7e7", "--scroll-200": "#eee9c8", "--scroll-300": "#e0d889", "--scroll-400": "#c8bc55",
@@ -292,6 +315,7 @@ const brandSystemSource = {
         { name: "Signal Yellow", value: "#fcfb75", role: "Secondary highlight" },
       ],
       tokens: {
+        "--brand-font-display": "'Mazius Display', serif", "--brand-font-body": "'EB Garamond', serif", "--brand-font-mono": "'Ubuntu Mono', monospace", "--brand-font-retalic": "'Mazius Display', serif",
         "--moloch-100": "#ffe5eb", "--moloch-200": "#ffbdcc", "--moloch-300": "#ff85a0", "--moloch-400": "#ff5d82",
         "--moloch-500": "#ff3864", "--moloch-600": "#d9244e", "--moloch-700": "#8f1735", "--moloch-800": "#000000",
         "--scroll-100": "#ffffff", "--scroll-200": "#f1f1f2", "--scroll-300": "#fcfb75", "--scroll-400": "#e9e85f",
@@ -315,6 +339,13 @@ const brandSystemSource = {
   typography: TYPOGRAPHY,
   components: COMPONENTS,
   assets: {
+    currentWebsite: {
+      sourceRevision: "raid-guild/website/main@5509724977b16701cb3824097330dc438b74a808",
+      checkedAt: "2026-12-09",
+      logo: "/images/icons/venture/ico-logo.svg",
+      logoLockup: "At 41px circular crossed-swords sigil plus two-line RAID/GUILD wordmark in Ubuntu Mono; see website src/components/venture/shell/SiteHeader.tsx. The black master remains /assets/logos/symbol-black.svg.",
+      artwork: ["/images/neo/raidguild-panorama.png", "/images/neo/raidguild-panorama-night-v1.webp", "/images/neo/hero-landmarks-v1.png", "/images/neo/sky-citadel.png", "/images/neo/field-protocol-garden.png", "/images/neo/field-signal-commons.png", "/images/neo/field-autonomous-treasury.png"],
+    },
     logos: logoFiles.map((file) => ({
       id: file === "symbol-black.svg" ? "core.crossed-swords.black" : `suede.${file.replace(".svg", "")}`,
       file,
@@ -368,7 +399,7 @@ const brandSystemSource = {
     ],
     guidelinesPdf: {
       file: "RaidGuild_brand_guidelines.pdf",
-      description: "Complete human-facing brand guidelines (2024 Q4 Refresh).",
+      description: "Suede-era 2024 Q4 brand guidelines; historical reference, not current website guidance.",
     },
     illustrations: {
       palettes: ["moloch500", "moloch800", "scroll100", "scroll700"],

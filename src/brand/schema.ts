@@ -122,6 +122,13 @@ export const brandSystemSchema = z.object({
   }),
   components: z.array(componentMetadataSchema),
   assets: z.object({
+    currentWebsite: z.object({
+      sourceRevision: z.string().min(1),
+      checkedAt: z.string().min(1),
+      logo: z.string().startsWith("/"),
+      logoLockup: z.string().min(1),
+      artwork: z.array(z.string().startsWith("/")),
+    }),
     logos: z.array(
       z.object({
         id: z.string().min(1),

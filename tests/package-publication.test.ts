@@ -16,7 +16,7 @@ test("development package publication is versioned and installable", async () =>
 
   assert.equal(manifest.name, "@raidguild/brand-system");
   assert.equal(manifest.channel, "development");
-  assert.match(manifest.version, /^0\.1\.0-dev\.sha[0-9a-z]+$/);
+  assert.match(manifest.version, /^0\.2\.0-dev\.sha[0-9a-z]+$/);
   assert.equal(packedPackage.name, manifest.name);
   assert.equal(packedPackage.version, manifest.version);
   assert.match(manifest.integrity, /^sha512-/);

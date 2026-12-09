@@ -14,7 +14,7 @@ function titleCase(value: string) {
 
 const suedeScales = SUEDE_SCALE_NAMES.map((scale) => ({
   name: titleCase(scale),
-  colors: Object.entries(BRAND_SYSTEM.baseTokens)
+  colors: Object.entries(BRAND_SYSTEM.reigns.find((reign) => reign.id === "suede")!.tokens)
     .filter(([token]) => token.startsWith(`--${scale}-`))
     .map(([token, value]) => ({
       name: `${titleCase(scale)} ${titleCase(token.replace(`--${scale}-`, ""))}`,
@@ -86,6 +86,21 @@ export default function ColorsPage() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </section>
+        )}
+
+        {brandReign.id === "louchi" && (
+          <section className="mt-16 grid gap-6 md:grid-cols-2" aria-label="Current website semantic pairs">
+            <div className="rounded-lg bg-[#efe9d7] p-6 text-[#102d2c]">
+              <p className="type-label-sm">Day · cream / dark green</p>
+              <p className="type-heading-md mt-3">Build beyond the familiar</p>
+              <span className="mt-5 inline-block rounded-full border-2 border-[#12163b] bg-[#ee3c78] px-5 py-3 font-mono text-[#071c1d]">Current action</span>
+            </div>
+            <div className="rounded-lg bg-[#191e4e] p-6 text-[#efe9d7]">
+              <p className="type-label-sm">Night · navy / cream</p>
+              <p className="type-heading-md mt-3">Build beyond the familiar</p>
+              <span className="mt-5 inline-block rounded-full border-2 border-[#efe9d7] bg-[#ee3c78] px-5 py-3 font-mono text-[#12163b]">Current action</span>
             </div>
           </section>
         )}

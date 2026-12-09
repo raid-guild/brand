@@ -7,6 +7,8 @@ const RAW_BASE_URL =
   "https://raw.githubusercontent.com/raid-guild/brand/main/public";
 
 const logoFiles = BRAND_SYSTEM.assets.logos.map((logo) => logo.file);
+const currentReign = BRAND_SYSTEM.reigns.find((reign) => reign.id === BRAND_SYSTEM.defaultReign)!;
+const suedeReign = BRAND_SYSTEM.reigns.find((reign) => reign.id === "suede")!;
 const roleIcons = BRAND_SYSTEM.assets.roleIcons;
 const serviceIcons = BRAND_SYSTEM.assets.serviceIcons;
 const magicIcons = BRAND_SYSTEM.assets.magicIcons;
@@ -20,7 +22,7 @@ const toCamelCase = (value: string) =>
   value.toLowerCase().replace(/[- ]+(.)/g, (_, character: string) => character.toUpperCase());
 const getTokenScale = (prefix: "moloch" | "scroll" | "neutral") =>
   Object.fromEntries(
-    Object.entries(BRAND_SYSTEM.baseTokens)
+    Object.entries(suedeReign.tokens)
       .filter(([token]) => token.startsWith(`--${prefix}-`))
       .map(([token, value]) => [token.replace(`--${prefix}-`, ""), value]),
   );
@@ -96,169 +98,25 @@ const payload = {
         scroll: getTokenScale("scroll"),
         neutral: getTokenScale("neutral"),
       },
-      semanticLight: BRAND_SYSTEM.reigns[0].tokens,
-      semanticDark: BRAND_SYSTEM.reigns[0].darkTokens,
+      semanticLight: currentReign.tokens,
+      semanticDark: currentReign.darkTokens,
       rule:
         "Use semantic color tokens instead of hardcoded hex values except when defining the brand palette itself.",
     },
     typography: {
-      families: {
-        display: {
-          cssVariable: "--font-display",
-          family: "Mazius Display",
-          role: "Display, headlines, and brand graphics",
-        },
-        body: {
-          cssVariable: "--font-body",
-          family: "EB Garamond",
-          role: "Body copy and supporting UI text",
-        },
-        mono: {
-          cssVariable: "--font-mono",
-          family: "Ubuntu Mono",
-          role: "Code and technical content",
-        },
-      },
-      scale: [
-        {
-          className: "type-display-lg",
-          size: "5rem",
-          sizePx: 80,
-          lineHeight: 1.1,
-          letterSpacing: "-0.02em",
-          family: "display",
-          weight: 700,
-        },
-        {
-          className: "type-display-md",
-          size: "3.75rem",
-          sizePx: 60,
-          lineHeight: 1.2,
-          letterSpacing: "-0.01em",
-          family: "display",
-          weight: 700,
-        },
-        {
-          className: "type-display-sm",
-          size: "3rem",
-          sizePx: 48,
-          lineHeight: 1.2,
-          letterSpacing: "0em",
-          family: "display",
-          weight: 450,
-        },
-        {
-          className: "type-heading-lg",
-          size: "2.25rem",
-          sizePx: 36,
-          lineHeight: 1.2,
-          letterSpacing: "0em",
-          family: "display",
-          weight: 700,
-        },
-        {
-          className: "type-heading-md",
-          size: "1.75rem",
-          sizePx: 28,
-          lineHeight: 1.3,
-          letterSpacing: "0em",
-          family: "display",
-          weight: 700,
-        },
-        {
-          className: "type-heading-sm",
-          size: "1.25rem",
-          sizePx: 20,
-          lineHeight: 1.4,
-          letterSpacing: "0.01em",
-          family: "display",
-          weight: 700,
-        },
-        {
-          className: "type-body-lg",
-          size: "1.25rem",
-          sizePx: 20,
-          lineHeight: 1.4,
-          letterSpacing: "0em",
-          family: "body",
-          weight: 400,
-        },
-        {
-          className: "type-body-md",
-          size: "1rem",
-          sizePx: 16,
-          lineHeight: 1.6,
-          letterSpacing: "0em",
-          family: "body",
-          weight: 400,
-        },
-        {
-          className: "type-body-sm",
-          size: "0.75rem",
-          sizePx: 12,
-          lineHeight: 1.6,
-          letterSpacing: "0em",
-          family: "body",
-          weight: 400,
-        },
-        {
-          className: "type-label",
-          size: "1.25rem",
-          sizePx: 20,
-          lineHeight: 1.2,
-          letterSpacing: "0.04em",
-          family: "body",
-          weight: 700,
-          transform: "uppercase",
-        },
-        {
-          className: "type-label-md",
-          size: "1rem",
-          sizePx: 16,
-          lineHeight: 1.5,
-          letterSpacing: "0.04em",
-          family: "body",
-          weight: 700,
-          transform: "uppercase",
-        },
-        {
-          className: "type-label-sm",
-          size: "0.75rem",
-          sizePx: 12,
-          lineHeight: 1.6,
-          letterSpacing: "0.08em",
-          family: "body",
-          weight: 700,
-          transform: "uppercase",
-        },
-        {
-          className: "type-code-lg",
-          size: "1.25rem",
-          sizePx: 20,
-          lineHeight: 1.4,
-          letterSpacing: "0em",
-          family: "mono",
-          weight: 400,
-        },
-        {
-          className: "type-code-md",
-          size: "1rem",
-          sizePx: 16,
-          lineHeight: 1.5,
-          letterSpacing: "0em",
-          family: "mono",
-          weight: 400,
-        },
-        {
-          className: "type-code-sm",
-          size: "0.75rem",
-          sizePx: 12,
-          lineHeight: 1.6,
-          letterSpacing: "0em",
-          family: "mono",
-          weight: 400,
-        },
-      ],
+      families: Object.fromEntries(BRAND_SYSTEM.typography.families.map((family) => [family.id, {
+        cssVariable: family.cssVariable,
+        family: family.name,
+        role: family.role,
+      }])),
+      scale: BRAND_SYSTEM.typography.scale.map((token) => ({
+        className: token.className,
+        size: `${token.sizePx / 16}rem`,
+        sizePx: token.sizePx,
+        lineHeight: token.lineHeight,
+        letterSpacing: token.letterSpacing,
+        family: token.className.startsWith("type-body") ? "body" : token.className.startsWith("type-code") ? "mono" : token.className.startsWith("type-label") ? "body" : "display",
+      })),
       rule:
         "Use type-body-md for the 16px body-base token. Do not synthesize small caps or visually bold normal running copy.",
     },
@@ -441,7 +299,7 @@ const payload = {
         "Use responsive layouts and validate mobile and desktop behavior.",
       ],
       tokensSource: "src/app/globals.css",
-      fontsSource: "src/lib/fonts.ts",
+      fontsSource: "@raidguild/brand-system/fonts.css",
       themeProvider: "src/lib/theme-context.tsx",
       classMergeHelper: "src/lib/utils.ts#cn",
       setupDependencies: [
@@ -463,6 +321,12 @@ const payload = {
     ],
   },
   assets: {
+    currentWebsite: {
+      ...BRAND_SYSTEM.assets.currentWebsite,
+      websiteUrl: "https://www.raidguild.org/",
+      logoUrl: `${LIVE_BASE_URL}${BRAND_SYSTEM.assets.currentWebsite.logo}`,
+      artworkUrls: BRAND_SYSTEM.assets.currentWebsite.artwork.map((path) => `${LIVE_BASE_URL}${path}`),
+    },
     logos: {
       folder: `${LIVE_BASE_URL}/assets/logos/`,
       format: "svg",
@@ -495,6 +359,7 @@ const payload = {
       },
     },
     illustrations: {
+      ownership: "suede",
       format: "webp",
       totalFiles:
         Object.values(BRAND_SYSTEM.assets.illustrations.scenesBySize).reduce(
@@ -566,6 +431,7 @@ const payload = {
       ],
       files: BRAND_SYSTEM.assets.fonts.map((font) => ({
         ...font,
+        ownership: font.file.startsWith("venture-beyond/") || font.family === "Ubuntu" || font.family === "Ubuntu Mono" ? "current-and-archive" : font.family === "Afacad Flux" ? "archive-support" : "suede",
         url: `${LIVE_BASE_URL}/fonts/${font.file}`,
         ...("licenseFile" in font && font.licenseFile
           ? { licenseUrl: `${LIVE_BASE_URL}/fonts/${font.licenseFile}` }
@@ -574,6 +440,7 @@ const payload = {
       note: "Venture Beyond is the open-source display family (SIL Open Font License 1.1, derived from Archivo): the fonts/venture-beyond/ files are Latin web subsets of variable Upright, Italic and 10° Retalic styles (wght 100–900, wdth 62–125). Current Extended aliases pin wdth 125 and use size-adjust 105.4% to match merged website PR #111; major paired headings use Retalic above native Italic at weight 900 and zero tracking with font synthesis disabled. Base families retain the variable width range for specimens. The complete distribution is in typography/venture-beyond/. Ubuntu covers body and UI text at wght 100–800. Ubuntu Mono Regular and Bold are packaged local assets for compact utility and factual data. Do not use the mono family for headings or normal paragraphs.",
     },
     social: {
+      ownership: "suede",
       dimensions: "400x400",
       format: "png",
       files: BRAND_SYSTEM.assets.social.map(({ file }) => ({
@@ -582,6 +449,7 @@ const payload = {
         })),
     },
     guidelinesPdf: {
+      ownership: "suede",
       format: "pdf",
       url: `${LIVE_BASE_URL}/assets/${BRAND_SYSTEM.assets.guidelinesPdf.file}`,
       rawUrl: `${RAW_BASE_URL}/assets/${BRAND_SYSTEM.assets.guidelinesPdf.file}`,

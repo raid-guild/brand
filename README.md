@@ -1,6 +1,6 @@
 # RaidGuild Brand Archive
 
-Latest reign: Louchi / Venture Beyond. Active source branch: `feat/versioned-brand-reigns`; current website authority: [`review/venture-beyond-redesign` at `7d0e878`](https://github.com/raid-guild/website/tree/7d0e878065a566207884a37b6281158d26c8ae88).
+Latest reign: Louchi / Venture Beyond. Current visual authority: [raidguild.org](https://www.raidguild.org/) and [website `main` at `5509724`](https://github.com/raid-guild/website/commit/5509724977b16701cb3824097330dc438b74a808) (checked 2026-12-09). This repository mirrors the current website and keeps earlier reigns available.
 
 A living, versioned repository of brand guidance, assets, and resources for designers and developers. Each reign records collective identity work shaped under a steward's direction; older reigns remain selectable instead of being overwritten.
 
@@ -38,7 +38,7 @@ npm run test:stories
 ```
 
 Storybook defaults to the Louchi reign and provides independent reign and
-light/dark appearance controls. The pinned current Clients and Community compositions are linked from [`/current-patterns`](src/app/current-patterns/page.tsx); older Hero Discovery and Elastic Gallery stories are historical studies. See
+light/dark appearance controls. The Clients and Community compositions linked from [`/current-patterns`](src/app/current-patterns/page.tsx) are pinned to the earlier `7d0e878` website snapshot; use current website `main` for new work. Hero Discovery and Elastic Gallery stories are historical studies. See
 [`docs/storybook.md`](docs/storybook.md) for coverage and accessibility policy.
 
 Quick links: [live site](https://www.brand.raidguild.org/) | [repo](https://github.com/raid-guild/brand)
@@ -96,48 +96,23 @@ npm install class-variance-authority clsx lucide-react tailwind-merge
 npm install -D @tailwindcss/postcss tw-animate-css
 ```
 
-### 2. Add Font Files
+### 2. Add Current Fonts
 
-Create a `public/fonts/` directory and add the RaidGuild brand fonts:
+For a package consumer, import `@raidguild/brand-system/fonts.css` and `@raidguild/brand-system/tokens.css`. The current default uses Venture Beyond Extended for display, Ubuntu for body, and Ubuntu Mono for utility text. Its Retalic face is a separate upright family. Set `data-brand-reign="suede"` only for an intentional archive reproduction. See the [package migration note](docs/package-contract.md) before upgrading from 0.1.x to 0.2.0.
 
-```
-public/
-  fonts/
-    ├── MAZIUSREVIEW20.09-Regular.woff
-    ├── MaziusDisplay-Bold.otf
-    ├── EBGaramond-VariableFont_wght.ttf
-    ├── EBGaramond-Italic-VariableFont_wght.ttf
-    ├── UbuntuMono-Regular.ttf
-    └── UbuntuMono-Bold.ttf
-```
+For a source-vendored setup, copy `packages/brand-system/src/fonts.css` and its referenced font assets, including the Venture Beyond license and checksums in `public/fonts/venture-beyond/`. Adjust the stylesheet's relative `./fonts/` URLs to the chosen asset location, and replace the package font import in `src/app/globals.css` with your local stylesheet path. Copy the generated tokens as well. Keep `font-synthesis: none` on display text. Major paired headlines use Retalic 900 above native Italic 900 below, width 125%, `size-adjust: 105.4%`, and zero tracking. Ordinary display and cards keep their specified weights, including 700 where used.
 
-Copy `src/lib/fonts.ts` into your project.
+Use the current reign on the document root and the theme provider in the app:
 
-Update your `src/app/layout.tsx` to include the fonts:
+```tsx
+import { ThemeProvider } from "@raidguild/brand-system";
+import "@raidguild/brand-system/tokens.css";
+import "@raidguild/brand-system/fonts.css";
 
-```typescript
-import type { Metadata } from "next";
-import { maziusDisplay, ebGaramond, ubuntuMono } from "@/lib/fonts";
-import { ThemeProvider } from "@/lib/theme-context";
-import "./globals.css";
-
-export const metadata: Metadata = {
-  title: "My RaidGuild App",
-  description: "Built with RaidGuild brand guidelines",
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-brand-reign="louchi">
-      <body
-        className={`${maziusDisplay.variable} ${ebGaramond.variable} ${ubuntuMono.variable}`}
-      >
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body><ThemeProvider>{children}</ThemeProvider></body>
     </html>
   );
 }
@@ -223,12 +198,7 @@ export default function HomePage() {
 
 ### 6. Available Color Classes
 
-The brand includes two main color palettes:
-
-- **Moloch** (warm reds): `moloch-100` through `moloch-800`
-- **Scroll** (warm yellows): `scroll-100` through `scroll-800`
-
-Use with Tailwind classes like `bg-moloch-400`, `text-scroll-600`, etc.
+The current Louchi palette is cream `#EFE9D7`, pink `#EE3C78`, lime `#D7E34D`, navy `#191E4E`, dark green `#102D2C`, and cyan `#B8E0DF`; raised night surfaces use `#252A61`. Use semantic classes such as `bg-background`, `text-foreground`, `bg-primary`, and `text-accent` so the selected reign and appearance drive the rendered values. `moloch-*` and `scroll-*` classes are retained for the Suede archive.
 
 ### 7. Grid System
 

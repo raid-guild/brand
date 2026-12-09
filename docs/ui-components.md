@@ -840,67 +840,15 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from 
 
 ### Color Palette
 
-The design system uses three main color families:
-
-#### Moloch (Warm Reds)
-- `moloch-100` through `moloch-800`
-- Primary brand color: `moloch-500` (#bd482d)
-- Use for: Primary actions, accents, highlights
-- Tailwind classes: `bg-moloch-500`, `text-moloch-800`, `border-moloch-400`, etc.
-
-#### Scroll (Warm Yellows)
-- `scroll-100` through `scroll-800`
-- Primary brand color: `scroll-500` (#b5a22c)
-- Use for: Backgrounds, secondary elements
-- Tailwind classes: `bg-scroll-100`, `text-scroll-600`, etc.
-
-#### Neutral (Grays)
-- `neutral-100` through `neutral-800`
-- Plus `neutral-white` and `neutral-black`
-- Use for: Text, borders, muted elements
-- Tailwind classes: `bg-neutral-100`, `text-neutral-800`, etc.
+Current Louchi uses cream `#efe9d7`, pink `#ee3c78`, lime `#d7e34d`, navy `#191e4e`, dark green `#102d2c`, and cyan `#b8e0df`; raised night surfaces use `#252a61`. The Moloch/Scroll/Neutral scales remain available for explicit Suede archive work. Prefer semantic classes, which follow the selected reign and day/night appearance.
 
 ### Semantic Colors
 
-Components use semantic color tokens:
-- `background`: Page background (scroll-100 in light theme)
-- `foreground`: Primary text (moloch-800 in light theme)
-- `primary`: Primary actions (moloch-500)
-- `secondary`: Secondary elements
-- `muted`: Muted backgrounds and text
-- `accent`: Accent colors
-- `destructive`: Error/destructive actions
-- `border`: Border colors
-- `ring`: Focus ring color (moloch-500)
+Components use `background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, and `ring` semantic tokens. For Louchi day, the background is cream, foreground dark green, primary pink, and accent lime. Night uses navy background, cream foreground, raised navy cards, and cyan accents. Consult `src/brand/system.ts` and generated tokens for exact pairs; do not hardcode Suede hex values in current components.
 
 ### Typography
 
-#### Typography Classes
-
-Use these utility classes for consistent typography:
-
-**Display:**
-- `type-display-lg`: 80px, line-height 1.1
-- `type-display-md`: 60px, line-height 1.2
-- `type-display-sm`: 48px, line-height 1.2
-
-**Headings:**
-- `type-heading-lg`: 36px, line-height 1.2
-- `type-heading-md`: 28px, line-height 1.3
-- `type-heading-sm`: 20px, line-height 1.4
-
-**Body:**
-- `type-body-lg`: 20px, line-height 1.4
-- `type-body-base`: 16px, line-height 1.6 (default)
-- `type-body-sm`: 12px, line-height 1.6
-
-**Labels:**
-- `type-label`: Uppercase with letter spacing (4-8%)
-
-**Font Families:**
-- `font-display`: Display font (Mazius Display)
-- `font-body`: Body font (EB Garamond)
-- `font-mono`: Monospace font
+The `.type-display-*`, `.type-heading-*`, `.type-body-*`, `.type-label*`, and `.type-code-*` utilities are available. Current `font-display` resolves to Venture Beyond Extended, `font-body` to Ubuntu, and `font-mono` to Ubuntu Mono through reign-scoped `--brand-font-display`, `--brand-font-body`, and `--brand-font-mono`. Major paired headings use `--brand-font-retalic` at 900 above Venture Beyond native Italic at 900, with zero tracking and `font-synthesis: none`. Ordinary display and cards retain their specified weights. Mazius Display and EB Garamond apply only to an explicit Suede archive selection.
 
 ### Spacing & Layout
 

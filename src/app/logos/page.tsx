@@ -67,9 +67,23 @@ export default function LogosPage() {
               </div>
             </div>
           </section>
+          {brandReign.id === "louchi" && (
+            <section className="mb-12 rounded-lg border border-border bg-card p-6 text-card-foreground">
+              <p className="type-label-sm mb-3 text-primary">Current website lockup</p>
+              <h2 className="type-heading-lg mb-4">Venture Beyond sigil and wordmark</h2>
+              <div className="flex flex-wrap items-center gap-8 rounded-lg bg-[#efe9d7] p-6 text-[#102d2c]">
+                <div className="inline-flex items-center gap-3 font-mono text-xs font-bold leading-[.95] tracking-[.11em]">
+                  <span className="flex size-[41px] items-center justify-center rounded-full border border-current"><span className="block h-[27px] w-[29px] bg-current" style={{ mask: "url('/images/icons/venture/ico-logo.svg') center / contain no-repeat", WebkitMask: "url('/images/icons/venture/ico-logo.svg') center / contain no-repeat" }} /></span>
+                  <span>RAID<br />GUILD</span>
+                </div>
+                <p className="type-body-md max-w-lg">The current website pairs a 41px circular sigil with a two-line Ubuntu Mono wordmark. Use the website component as the layout reference; the black crossed swords above remain the master asset.</p>
+              </div>
+              <Link href="/images/icons/venture/ico-logo.svg" download className="type-label-md mt-5 inline-block text-primary underline">Download current sigil SVG</Link>
+            </section>
+          )}
           <div className="bg-primary/10 border border-primary/20 rounded-lg p-6 mb-12">
             <p className="text-base mb-3 font-medium">
-              Download all logo files:
+              Browse archived logo files:
             </p>
             <Link
               href="https://github.com/raid-guild/brand/tree/main/public/assets/logos"

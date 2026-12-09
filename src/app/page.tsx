@@ -114,8 +114,7 @@ const HERO_IMAGES = [
 const TW_HERO_IMAGE =
   "https://www.raidguild.org/witch/images/witchcraft-08_0-15-1.png";
 const VEN_HERO_IMAGE = "/images/reigns/ven/skull-sword.png";
-const LOUCHI_HERO_IMAGE =
-  "https://raw.githubusercontent.com/raid-guild/website/6e5f3ec8eade94ddb05a0eb63146aef4a7d80c65/public/images/neo/sky-citadel.png";
+const LOUCHI_HERO_IMAGE = "/images/neo/sky-citadel.png";
 const SUEDE_ASSET_ROOT =
   "https://media.githubusercontent.com/media/raid-guild/brand/8f0b5eecd9fe0c086e138ba33307110e1d902b06/public";
 
@@ -291,7 +290,7 @@ export default function Home() {
                   Colors
                 </h3>
                 <p className="type-body-sm text-muted-foreground">
-                  Complete color palette with Moloch and Scroll color scales
+                  {brandReign.id === "louchi" ? "Current website palette and day/night semantic pairs" : "Historic palette and compatibility color scales"}
                 </p>
               </Link>
 
@@ -317,8 +316,7 @@ export default function Home() {
                   Illustrations
                 </h3>
                 <p className="type-body-sm text-muted-foreground">
-                  Technology-forward line art library echoing cyberpunk and D&D
-                  heroism
+                  {brandReign.id === "louchi" ? "Current speculative worlds, panorama, and day/night artwork" : "Reign-specific artwork and historical illustration archives"}
                 </p>
               </Link>
 

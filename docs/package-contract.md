@@ -6,7 +6,7 @@ package itself.
 
 ## Version model
 
-- Package releases follow SemVer, beginning at `0.1.0` while the API is young.
+- Package releases follow SemVer, beginning at `0.1.0` while the API is young. Version `0.2.0` changes the default font and color rendering.
 - The package defaults to the canonical `latest` reign.
 - Reign chronology and maturity are separate from package versions.
 - Louchi is currently `latest`, has `development` maturity, and intentionally
@@ -33,54 +33,24 @@ import "@raidguild/brand-system/brand-action.css";
 ```
 
 The package also exports font files under `@raidguild/brand-system/fonts/*` and
-logo files under `@raidguild/brand-system/logos/*`. `fonts.css` defines local
-Mazius Display, EB Garamond, and Ubuntu Mono faces without a Google Fonts
-runtime dependency.
+logo files under `@raidguild/brand-system/logos/*`. `fonts.css` defines local Venture Beyond, Ubuntu, and Ubuntu Mono faces for the current reign, plus the retained Suede archive faces, without a Google Fonts runtime dependency.
 
-`BrandAction` is the current Venture Beyond link/button pill with primary and secondary variants and an inline sword glyph. It is additive: the generic `Button` API and archived reign styles are unchanged. The package ships Venture Beyond, the open-source display family, as Latin web subsets (`fonts/venture-beyond/`, with `OFL.txt`) and declares `Venture Beyond`, `Venture Beyond Retalic` and the width-pinned `… Extended` families in `fonts.css`, with `--font-venture-beyond` and `--font-venture-beyond-retalic` tokens. These additions don't change the default `--font-display` / `--font-body` tokens.
+`BrandAction` is the current Venture Beyond link/button pill with primary and secondary variants and an inline sword glyph. The generic `Button` API and archived reign styles remain available. The Venture Beyond Latin web subsets (`fonts/venture-beyond/`, with `OFL.txt` and `SHA256SUMS`) include upright, native Italic, and upright Retalic faces. The production Extended aliases pin width 125% and `size-adjust: 105.4%`; base aliases retain the variable width range for specimens.
 
-`ThemeProvider` uses the latest reign by default and persists a user's valid
-selection under `raidguild-brand-reign`. Use `defaultReign="suede"` when an
-application should start from an archived system.
+`ThemeProvider` defaults to the latest reign and persists a user's valid selection under `raidguild-brand-reign`. Root `data-brand-reign="louchi"` renders the current default. Use `defaultReign="suede"` and root `data-brand-reign="suede"` when an application intentionally preserves the Suede archive. Current selection resolves by reign ID, not chronology array position.
 
-## Font contract
+## Font contract and 0.2.0 migration
 
-**Unchanged defaults.** `fonts.css` keeps its default tokens:
-- `--font-display` → Mazius Display
-- `--font-body` → EB Garamond
-- `--font-mono` → Ubuntu Mono
+The Louchi default now maps `--brand-font-display` to Venture Beyond Extended, `--brand-font-body` to Ubuntu, `--brand-font-mono` to Ubuntu Mono, and `--brand-font-retalic` to Venture Beyond Retalic Extended. Tailwind `font-display`, `font-body`, and `font-mono` resolve through those reign-scoped variables. The current palette is cream `#efe9d7`, pink `#ee3c78`, lime `#d7e34d`, navy `#191e4e`, dark green `#102d2c`, and cyan `#b8e0df`; night raised surfaces use `#252a61`. Use semantic color tokens for components.
 
-**Additions.** These don't change existing rendering:
-- the Venture Beyond faces and the `--font-venture-beyond` / `--font-venture-beyond-retalic` tokens
-- the Latin web subsets in `fonts/venture-beyond/`, with `OFL.txt`
+This is a rendering change from 0.1.x. Consumers should:
 
-**Changed reign value.** In `tokens.css`, the current reign's `[data-brand-reign="louchi"]`
-`--font-display` and `--font-retalic` now name Venture Beyond Extended and Venture Beyond Retalic
-Extended. They no longer name Last Duel with an Afacad Flux fallback. Consumers on the current reign
-previously rendered Afacad Flux unless they hosted Last Duel themselves. Import `fonts.css` to get
-Venture Beyond.
+1. Import `@raidguild/brand-system/fonts.css` and `tokens.css`, and remove app overrides that force Mazius Display / EB Garamond for Louchi.
+2. Check fitted headlines and UI after switching to Venture Beyond / Ubuntu. Major paired headings use Retalic at weight 900 over native Italic at weight 900, zero tracking, and `font-synthesis: none`. Ordinary display and cards keep their specified weights, including 700 where used.
+3. Choose `data-brand-reign="suede"` and `defaultReign="suede"` explicitly for any screen that must preserve the prior Suede look. Suede retains Mazius Display / EB Garamond / Ubuntu Mono and its Moloch/Scroll palette. Do not delete historical assets when migrating.
+4. Remove self-hosted Last Duel rules from current Louchi pages; use `--brand-font-display` or `--brand-font-retalic` instead. Retalic is a normal-style reverse-slant family, while the lower paired line uses the native italic face.
 
-Consumers that self-hosted Last Duel should:
-1. Delete their Last Duel `@font-face` rules and files.
-2. Map any `--font-last-duel*` variables they defined to `--font-venture-beyond` (upright, and
-   italic via `font-style: italic`) or `--font-venture-beyond-retalic`.
-3. Keep `font-synthesis: none` on display text.
-
-Venture Beyond's Extended width is 10–13% narrower than Last Duel's, so fitted display sizes stay
-within their boxes.
-
-**Remaining consolidation (not in this change).** These steps make Ubuntu, Ubuntu Mono and
-Venture Beyond the only active families:
-1. Switch the default `--font-display` to Venture Beyond and `--font-body` to Ubuntu, in `fonts.css`
-   and in the app `@theme`. The compiled `font-display` / `font-body` utilities used by
-   `chart.tsx` and `wizard.tsx` resolve to Mazius / EB Garamond today.
-   This is a breaking change for package consumers (body text sets about 16% wider), so release
-   it as 0.2.0 with a consumer migration note.
-2. Drop Mazius Display, EB Garamond and Afacad Flux from the package, keeping archived-reign
-   assets outside it. Remove Mazius Review 20.09, which has no licence metadata.
-3. Bring `/ai` (Space Grotesk, Inter, JetBrains Mono) onto Venture Beyond / Ubuntu / Ubuntu Mono.
-4. Resolve Grinder, which has no licence metadata, and update the Machine API `typography` block,
-   which still names Mazius / EB Garamond as the package defaults.
+The current website visual authority is [raidguild.org](https://www.raidguild.org/) at [website `main` commit `5509724`](https://github.com/raid-guild/website/commit/5509724977b16701cb3824097330dc438b74a808), checked 2026-12-09. This repository mirrors that source; the pinned Storybook `7d0e878` layout remains a historical study. The `/ai` route and archived typography studies have their own treatment and are outside this default migration.
 
 ## Build and validation
 
@@ -106,7 +76,7 @@ Production builds publish an immutable commit-specific prerelease tarball and
 a replaceable development alias:
 
 ```text
-/packages/raidguild-brand-system-0.1.0-dev.sha<commit>.tgz
+/packages/raidguild-brand-system-0.2.0-dev.sha<commit>.tgz
 /packages/raidguild-brand-system-dev.tgz
 ```
 
@@ -115,7 +85,7 @@ available from `/packages/brand-system.json`. Portal should install the
 commit-specific URL recorded there when it needs a reproducible dependency.
 
 ```bash
-npm install https://raidguild-brand-guide-production.up.railway.app/packages/raidguild-brand-system-0.1.0-dev.sha<commit>.tgz
+npm install https://www.brand.raidguild.org/packages/raidguild-brand-system-0.2.0-dev.sha<commit>.tgz
 ```
 
 The brand guide and static Storybook builds both publish these files. Generated
