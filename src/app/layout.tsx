@@ -5,9 +5,23 @@ import { ThemeProvider } from "@/lib/theme-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.brand.raidguild.org"),
   title: "RaidGuild Brand Archive",
   description:
     "A living guide to RaidGuild identity across brand steward reigns and endorsed practices.",
+  openGraph: {
+    type: "website",
+    siteName: "RaidGuild Brand Archive",
+    title: "RaidGuild Brand Archive",
+    description:
+      "A living guide to RaidGuild identity across brand steward reigns and endorsed practices.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RaidGuild Brand Archive",
+    description:
+      "A living guide to RaidGuild identity across brand steward reigns and endorsed practices.",
+  },
 };
 
 export default function RootLayout({
