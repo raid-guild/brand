@@ -28,6 +28,6 @@ export function App() {
 with `defaultReign="suede"`. User selections are persisted under
 `raidguild-brand-reign`.
 
-The font stylesheet provides Mazius Display for display type, EB Garamond for
-body copy, and Ubuntu Mono for compact utility and factual data. Ubuntu Mono is
-not intended for headings or running paragraphs.
+As of 0.2.0, the default Louchi font stylesheet provides Venture Beyond Extended display, Ubuntu body, and Ubuntu Mono utility text. Reign-scoped `--brand-font-display`, `--brand-font-body`, `--brand-font-mono`, and `--brand-font-retalic` feed Tailwind `font-display`, `font-body`, and `font-mono`. Current major two-line headings pair Retalic 900 above native Italic 900 below, with width 125%, `size-adjust: 105.4%`, zero tracking, and `font-synthesis: none`. Ordinary display and cards keep their specified weights. Mazius Display / EB Garamond remain available only when `data-brand-reign="suede"` is selected deliberately. Ubuntu Mono is for utility/data text, not running paragraphs.
+
+**0.1.x → 0.2.0 migration:** The default font and color rendering changes. Import both `fonts.css` and `tokens.css`, remove local overrides that force Mazius/EB on Louchi, and check fitted text. If an existing screen must retain Suede, set `data-brand-reign="suede"` on the root and select `defaultReign="suede"` in `ThemeProvider`. See [the package contract](../../docs/package-contract.md) for the full migration note.

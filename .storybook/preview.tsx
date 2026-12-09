@@ -1,7 +1,7 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { ThemeProvider } from "@raidguild/brand-system";
+import { isBrandReignId } from "../src/lib/brand-reigns";
 import "@raidguild/brand-system/tokens.css";
-import "@raidguild/brand-system/fonts.css";
 import "../src/app/globals.css";
 
 const preview: Preview = {
@@ -37,7 +37,8 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const brandReign = String(context.globals.brandReign ?? "louchi");
+      const requestedReign = String(context.globals.brandReign ?? "louchi");
+      const brandReign = isBrandReignId(requestedReign) ? requestedReign : "louchi";
       const appearance = context.globals.appearance === "dark" ? "dark" : "light";
 
       if (typeof document !== "undefined") {
@@ -46,12 +47,10 @@ const preview: Preview = {
         root.dataset.theme = appearance;
         root.classList.remove("light", "dark");
         root.classList.add(appearance);
-        localStorage.setItem("raidguild-brand-reign", brandReign);
-        localStorage.setItem("theme", appearance);
       }
 
       return (
-        <ThemeProvider key={`${brandReign}-${appearance}`}>
+        <ThemeProvider key={`${brandReign}-${appearance}`} defaultReign={brandReign} defaultAppearance={appearance} persistSelection={false}>
           <div className={`min-h-screen bg-background text-foreground ${context.title === "Brand/Current Venture Beyond" ? "" : "p-8"}`}>
             <Story />
           </div>

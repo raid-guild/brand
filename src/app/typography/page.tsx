@@ -7,6 +7,7 @@ import { useTheme } from "@/lib/theme-context";
 const TYPE_SCALE = BRAND_SYSTEM.typography.scale.map((token) => ({
   name: token.token,
   className: token.className,
+  sizePx: token.sizePx,
   detail: `${token.sizePx}px / ${token.lineHeight * 100}% / ${token.letterSpacing}`,
 }));
 
@@ -36,8 +37,7 @@ export default function TypographyPage() {
     : [
         {
           name: brandReign.id === "louchi" ? "Venture Beyond" : "Mazius Display",
-          // The current reign resolves its display face at runtime; the compiled `font-display` utility is the archive default.
-          className: brandReign.id === "louchi" ? "font-[family-name:var(--font-display)] [font-synthesis:none]" : "font-display",
+          className: "font-display [font-synthesis:none]",
           sample: "Venture beyond the familiar.",
           role: "Display, headlines, and brand graphics",
           description:
@@ -47,7 +47,7 @@ export default function TypographyPage() {
         },
         {
           name: brandReign.id === "louchi" ? "Ubuntu" : "EB Garamond",
-          className: brandReign.id === "louchi" ? "font-[family-name:var(--font-body)]" : "font-body",
+          className: "font-body",
           sample: "Build digital worlds worth inhabiting.",
           role: "Body and supporting copy",
           description:
@@ -73,7 +73,7 @@ export default function TypographyPage() {
     <div className="container-custom py-16">
       <div className="mx-auto max-w-4xl">
         <p className="type-label-sm mb-3 text-primary">{brandReign.label}</p>
-        <h1 className="type-display-lg mb-6">Typography</h1>
+        <h1 className="type-display-lg mb-6" style={{ fontSize: "min(5rem, 10vw)" }}>Typography</h1>
         <p className="type-body-lg mb-12 max-w-3xl text-muted-foreground">
           {isTw
             ? "TW pairs theatrical display type with compact supporting copy for an energetic, web-native voice."
@@ -85,8 +85,8 @@ export default function TypographyPage() {
         <div className="space-y-16">
           <section>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <h2 className="type-heading-lg">Font Families</h2>
-              {brandReign.id !== "louchi" && (
+              <h2 className="type-heading-lg" style={{ fontSize: "min(2.25rem, 7vw)" }}>Font Families</h2>
+              {(
                 <Link
                   href={sourceUrl}
                   className="type-label-md text-primary hover:text-primary/80"
@@ -118,7 +118,7 @@ export default function TypographyPage() {
             <div className="space-y-4">
               {TYPE_SCALE.map((type) => (
                 <div key={type.name} className="rounded-lg border border-border bg-card p-6 text-card-foreground">
-                  <div className={`${type.className} mb-2`}>{type.name}</div>
+                  <div className={`${type.className} mb-2`} style={type.className.startsWith("type-display") ? { fontSize: `min(${type.sizePx}px, 15vw)` } : undefined}>{type.name}</div>
                   <p className="type-code-sm text-muted-foreground">Size / line height / letter spacing · {type.detail}</p>
                 </div>
               ))}

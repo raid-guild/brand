@@ -28,7 +28,7 @@ test("package declares stable entry points and bundled assets", async () => {
   );
 
   assert.equal(packageJson.name, "@raidguild/brand-system");
-  assert.equal(packageJson.version, "0.1.0");
+  assert.equal(packageJson.version, "0.2.0");
   assert.ok(packageJson.exports["."]);
   assert.ok(packageJson.exports["./components"]);
   assert.equal(packageJson.exports["./tokens.css"], "./dist/tokens.css");

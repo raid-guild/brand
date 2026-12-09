@@ -1,9 +1,8 @@
 # Venture Beyond in a Next.js app
 
-Written against this repo's stack: Next.js 15.5 (App Router), `next/font/local`, Tailwind CSS v4
-(`@theme inline`) and the `src/lib/fonts.ts` pattern. **Nothing here has been applied to the brand
-site, the website or Portal yet.** These are the steps to follow once the family is approved for
-production.
+Historical proposal (2026-11). The brand guide now registers all current and archive faces through `@raidguild/brand-system/fonts.css`, imported by `src/app/globals.css`. Use the package stylesheet and tokens for current integrations; the `next/font/local` steps below document the earlier proposal and refer to a module that no longer exists in this app.
+
+Written against this repo's earlier stack: Next.js 15.5 (App Router), `next/font/local`, and Tailwind CSS v4 (`@theme inline`). These steps are retained as historical design notes.
 
 ## 1. Copy the fonts and the license
 
@@ -22,7 +21,7 @@ cp typography/venture-beyond/LICENSE/OFL.txt src/fonts/venture-beyond/OFL.txt
 | `VentureBeyond-Italic-Variable.woff2` | Italic (native, 10°) | same |
 | `VentureBeyond-Retalic-Variable.woff2` | Retalic (−10°) | same |
 
-## 2. Register the fonts (`src/lib/fonts.ts`)
+## 2. Proposed local font registration (historical)
 
 Add these next to the existing `maziusDisplay` / `ebGaramond` / `ubuntuMono` exports. Leave Last Duel
 and the other fonts alone.

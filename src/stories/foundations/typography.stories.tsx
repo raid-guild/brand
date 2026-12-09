@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, within } from "storybook/test";
 
 function TypographySpecimen() {
   return (
@@ -45,12 +46,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Scale: Story = {};
+export const Scale: Story = {
+  play: async ({ canvasElement }) => {
+    const heading = within(canvasElement).getByText("Shared craft and reputation");
+    await expect(getComputedStyle(heading).fontWeight).toBe("700");
+  },
+};
 
 // Base families remain variable; the Extended aliases match the website's fixed
 // 125% width and 105.4% size-adjust. Use explicit families so archived reign
 // utility aliases cannot silently substitute Mazius in this current specimen.
 export const VentureBeyondAxes: Story = {
+  play: async ({ canvasElement }) => {
+    const heading = within(canvasElement).getByRole("heading");
+    await expect(getComputedStyle(heading).fontWeight).toBe("900");
+    await expect(["normal", "0px"]).toContain(getComputedStyle(heading).letterSpacing);
+  },
   render: () => (
     <div data-brand-reign="louchi" className="max-w-5xl space-y-10 p-6">
       <div>

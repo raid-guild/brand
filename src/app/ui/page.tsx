@@ -250,30 +250,13 @@ npm install -D @tailwindcss/postcss tw-animate-css`}</code>
               </div>
 
               <div className="p-6 border border-border rounded-lg">
-                <h3 className="type-heading-md mb-4">2. Add Font Files</h3>
+                <h3 className="type-heading-md mb-4">2. Load Brand Fonts</h3>
                 <p className="text-body-base text-muted-foreground mb-3">
-                  Create a{" "}
+                  Import{" "}
                   <code className="bg-muted px-1.5 py-0.5 rounded text-sm">
-                    public/fonts/
+                    @raidguild/brand-system/fonts.css
                   </code>{" "}
-                  directory and add the RaidGuild brand fonts:
-                </p>
-                <ul className="list-disc list-inside text-body-base text-muted-foreground space-y-1 mb-3">
-                  <li>MAZIUSREVIEW20.09-Regular.otf</li>
-                  <li>MAZIUSREVIEW20.09-Regular.woff</li>
-                  <li>EBGaramond-VariableFont_wght.ttf</li>
-                  <li>EBGaramond-Italic-VariableFont_wght.ttf</li>
-                </ul>
-                <p className="text-body-base text-muted-foreground">
-                  Copy{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-sm">
-                    src/lib/fonts.ts
-                  </code>{" "}
-                  into your project and update your{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-sm">
-                    src/app/layout.tsx
-                  </code>{" "}
-                  to include the fonts.
+                  in your global stylesheet. The package includes the current and archive font faces.
                 </p>
               </div>
 

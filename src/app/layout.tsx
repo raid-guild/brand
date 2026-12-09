@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { maziusDisplay, ebGaramond, ubuntuMono } from "@/lib/fonts";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import { ThemeProvider } from "@/lib/theme-context";
@@ -18,9 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-brand-reign="louchi" suppressHydrationWarning>
-      <body
-        className={`${maziusDisplay.variable} ${ebGaramond.variable} ${ubuntuMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <ThemeProvider>
           <Header />
           <main className="min-h-screen">{children}</main>

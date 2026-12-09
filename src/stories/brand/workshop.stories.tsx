@@ -9,16 +9,17 @@ type WorkshopProps = {
 };
 
 const workshopLinks = [
-  { title: "Elastic Gallery", description: "Responsive full-width collection, stable elastic rows and right-hand details.", href: "/?path=/story/brand-elastic-gallery--default", icon: Boxes },
+  { title: "Current Venture Beyond", description: "Current website Clients composition, with the Community composition beside it. Website main at 5509724.", href: "/?path=/story/brand-current-venture-beyond--clients-composition", icon: Compass },
+  { title: "Historical: Elastic Gallery", description: "Archived responsive gallery study with stable elastic rows and right-hand details.", href: "/?path=/story/brand-elastic-gallery--default", icon: Boxes },
   {
-    title: "Venture Interactions",
-    description: "Portal energy, the foliage front door, member motion, creed video and safe three-step inquiry previews.",
+    title: "Historical: Venture Interactions",
+    description: "Archived interaction study: portal energy, foliage front door, member motion, creed video and safe three-step inquiry previews.",
     href: "/?path=/story/brand-venture-interactions--portal-chooser",
     icon: Compass,
   },
   {
-    title: "Venture Beyond",
-    description: "Current Louchi headings, retalic accents, CTA spacing, card rails, and motion decisions.",
+    title: "Historical: Venture Beyond",
+    description: "Archived typography and component study; use Current Venture Beyond for the website composition.",
     href: "/?path=/story/brand-venture-beyond--typography-and-actions",
     icon: Compass,
   },
@@ -41,8 +42,8 @@ const workshopLinks = [
     icon: Boxes,
   },
   {
-    title: "Hero Discovery",
-    description: "Exercise Louchi's layered day/night wayfinding pattern.",
+    title: "Historical: Hero Discovery",
+    description: "Archived layered day/night wayfinding study.",
     href: "/?path=/story/brand-hero-discovery--default",
     icon: Compass,
   },
@@ -66,7 +67,7 @@ function Workshop({
 }: WorkshopProps) {
   const reign =
     BRAND_SYSTEM.reigns.find((candidate) => candidate.id === reignId) ??
-    BRAND_SYSTEM.reigns[0];
+    BRAND_SYSTEM.reigns.find((candidate) => candidate.id === BRAND_SYSTEM.defaultReign)!;
 
   return (
     <div className="mx-auto max-w-6xl space-y-12">

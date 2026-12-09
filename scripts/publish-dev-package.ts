@@ -11,6 +11,7 @@ import {
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, resolve } from "node:path";
+import { BRAND_SYSTEM } from "../src/brand/system";
 
 const root = resolve(import.meta.dirname, "..");
 const packageRoot = resolve(root, "packages/brand-system");
@@ -80,11 +81,14 @@ async function main() {
     channel: "development",
     version,
     revision,
+    brandVersion: BRAND_SYSTEM.release.brandVersion,
+    websiteSourceRevision: BRAND_SYSTEM.assets.currentWebsite.sourceRevision,
+    websiteCheckedAt: BRAND_SYSTEM.assets.currentWebsite.checkedAt,
     filename: basename(versionedTarball),
     downloadPath: `/packages/${basename(versionedTarball)}`,
     latestDevelopmentPath: `/packages/${stableFilename}`,
     integrity,
-    install: `npm install https://raidguild-brand-guide-production.up.railway.app/packages/${basename(versionedTarball)}`,
+    install: `npm install https://www.brand.raidguild.org/packages/${basename(versionedTarball)}`,
   };
   await writeFile(
     resolve(outputRoot, "brand-system.json"),

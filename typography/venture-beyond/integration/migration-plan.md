@@ -1,5 +1,7 @@
 # Display-font audit & migration plan
 
+Historical audit and proposal (2026-11). Current brand-guide integrations use `@raidguild/brand-system/fonts.css` through `src/app/globals.css`; the `src/lib/fonts.ts` references below describe an earlier state and are not active setup instructions.
+
 This audit was read-only, done on 2026-11-18 against local clones of `raid-guild/portal` and
 `raid-guild/website`. Nothing in these repositories was modified, checked out or fetched.
 

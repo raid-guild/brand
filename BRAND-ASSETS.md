@@ -1,28 +1,28 @@
 # RaidGuild Brand Assets — Agent Manifest
 
-> **Purpose:** This is a single, self-contained document that an AI agent can read to (1) understand the RaidGuild brand guidelines and (2) know the exact download URL for **every** brand asset. Drop this file into your agent's context when building a RaidGuild-branded site or asset.
+> **Purpose:** This is a single, self-contained document that an AI agent can read to (1) understand the RaidGuild brand guidelines and (2) find current asset downloads and the preserved Suede asset inventory. Drop this file into your agent's context when building a RaidGuild-branded site or asset.
 >
 > **Companion doc:** `AGENTS.md` is the *developer/design-system* handbook (components, tokens, setup). **This file** is the *asset inventory + download map*. Use both together.
 >
-> **Latest reign: Louchi / Venture Beyond.** Source of truth: <https://github.com/raid-guild/brand>
+> **Latest reign: Louchi / Venture Beyond.** The current visual source is the [RaidGuild website](https://www.raidguild.org/) at [`5509724`](https://github.com/raid-guild/website/commit/5509724977b16701cb3824097330dc438b74a808). This repository distributes an implementation mirror and archived reigns. Start with the current checklist in §9.
 
 ---
 
 ## 1. How to download assets
 
-Every asset lives in the `public/` folder of the brand repo and is served from the live site root. There are two interchangeable base URLs:
+Mirrored assets live in `public/` and are served from the brand guide site root. The current visual authority remains the RaidGuild website at the revision cited above. There are two interchangeable base URLs:
 
 | Source | Base URL | Use for |
 | --- | --- | --- |
-| **Live site** (recommended for HTTP fetch) | `https://www.brand.raidguild.org` | Fetching a rendered asset directly, e.g. `.../assets/logos/full-m500.svg` |
+| **Live site** (recommended for HTTP fetch) | `https://www.brand.raidguild.org` | Fetching a rendered asset directly, e.g. `.../images/icons/venture/ico-logo.svg` |
 | **GitHub raw** (direct file bytes) | `https://raw.githubusercontent.com/raid-guild/brand/main/public` | Programmatic download / pinning to a commit |
 | **GitHub tree** (browse a folder) | `https://github.com/raid-guild/brand/tree/main/public` | Human browsing / bulk download |
 
 **Path rule:** anything under `public/assets/...` in the repo is served at `https://www.brand.raidguild.org/assets/...`. Example:
 
-- Repo path: `public/assets/logos/full-m500.svg`
-- Live URL: `https://www.brand.raidguild.org/assets/logos/full-m500.svg`
-- Raw URL: `https://raw.githubusercontent.com/raid-guild/brand/main/public/assets/logos/full-m500.svg`
+- Repo path: `public/images/icons/venture/ico-logo.svg`
+- Live URL: `https://www.brand.raidguild.org/images/icons/venture/ico-logo.svg`
+- Raw URL: `https://raw.githubusercontent.com/raid-guild/brand/main/public/images/icons/venture/ico-logo.svg`
 
 Throughout this doc, `{LIVE}` = `https://www.brand.raidguild.org` and `{RAW}` = `https://raw.githubusercontent.com/raid-guild/brand/main/public`.
 
@@ -30,14 +30,18 @@ Throughout this doc, `{LIVE}` = `https://www.brand.raidguild.org` and `{RAW}` = 
 
 | Category | Count | Format | Location |
 | --- | --- | --- | --- |
-| Logos (logotype + logomark) | 15 | SVG | `/assets/logos/` |
+| Current sigil | 1 | SVG | `/images/icons/venture/ico-logo.svg` |
+| Current illustrations | website-mirrored set | PNG/WebP | `/images/neo/` |
+| Suede logos (logotype + logomark) | 15 | SVG | `/assets/logos/` |
 | Icons — 8bit roles | 17 | SVG | `/assets/icon/8bit/` |
 | Icons — D&D service/community | 15 | SVG | `/assets/icon/dd/` |
 | Icons — Magic/alchemical | 13 | SVG | `/assets/icon/magic/` |
-| Social avatars | 3 | PNG (400×400) | `/assets/social/` |
-| Illustrations | 848 files (53 scenes × 4 palettes × 2 tones × full+thumb) | WebP | `/assets/webp/` |
-| Full brand guidelines | 1 | PDF | `/assets/RaidGuild_brand_guidelines.pdf` |
-| Fonts | 7 files | OTF/WOFF/TTF | `/fonts/` |
+| Suede social avatars | 3 | PNG (400×400) | `/assets/social/` |
+| Suede illustrations | 848 files (53 scenes × 4 palettes × 2 tones × full+thumb) | WebP | `/assets/webp/` |
+| Historical 2024 guidelines | 1 | PDF | `/assets/RaidGuild_brand_guidelines.pdf` |
+| Current display fonts | 3 | WOFF2 | `/fonts/venture-beyond/` |
+| Current body and utility fonts | 4 | TTF | `/fonts/` |
+| Archived Suede fonts | 7 | OTF/WOFF/TTF | `/fonts/` |
 
 Naming convention for color-coded assets: `m` = Moloch (warm red), `s` = Scroll (warm yellow); the number is the palette step (e.g. `m500` = Moloch 500). A two-part name like `m800-s100` means *foreground on background* (Moloch 800 mark on a Scroll 100 background).
 
@@ -55,12 +59,13 @@ The **black crossed swords** are the canonical master mark and the only currentl
 
 | Name | Hex | Role |
 | --- | --- | --- |
-| Ink | `#102D2C` | Canonical dark ink |
-| Deep Teal | `#0A292B` | Immersive surface |
+| Dark green | `#102D2C` | Current deep surface and ink |
 | Cyan | `#B8E0DF` | Open field |
-| Parchment | `#EFE9D7` | Primary canvas |
-| Coral | `#EE3C78` | Signal and action |
-| Acid Lime | `#D7E34D` | Highlight and status |
+| Cream | `#EFE9D7` | Primary light canvas and night foreground |
+| Pink | `#EE3C78` | Signal and action |
+| Lime | `#D7E34D` | Highlight and status |
+| Navy | `#191E4E` | Night canvas |
+| Raised navy | `#252A61` | Night cards and raised surfaces |
 
 The following Moloch and Scroll system is the **Suede archive**, preserved for projects using that reign.
 
@@ -122,15 +127,15 @@ The primary palette is a warm, high-contrast combination of red, off-black, and 
 
 ### 2.2 Typography
 
-Three families, wired up in `src/lib/fonts.ts`. Download the font files from `/fonts/` (see §6).
-
-Louchi retains the Suede font families but changes their composition: larger Mazius display moments, tighter leading, and more Ubuntu Mono metadata. TW uses archived **Alchemion** display and **Fratelli** body faces from `/witch/fonts/`.
+Current Louchi typography uses three families. Download local files in §6 or import the package's `fonts.css`.
 
 | Family | Role | Notes |
 | --- | --- | --- |
-| **Mazius Display** | Display / headlines / brand graphics | High-contrast calligraphic serif (latin chancery influence). Bold weight preferred for headlines; two italics can combine for expressiveness. |
-| **EB Garamond** | Body & supporting copy, UI components | Chosen for high readability. |
-| **Ubuntu Mono** | Code / technical content | Monospace. |
+| **Venture Beyond** | Display / headlines | Archivo-derived variable family. Production Extended aliases pin width 125% and size-adjust 105.4%. Major paired headings use upright Retalic 900 above native Italic 900 below, zero tracking, and `font-synthesis: none`. Ordinary display and cards keep their own weights, including 700 where specified. |
+| **Ubuntu** | Body, supporting copy, UI | Use regular 400, medium 500, and bold 700 as needed. |
+| **Ubuntu Mono** | Utility/data labels and code | Keep normal paragraphs in Ubuntu. |
+
+Mazius Display / EB Garamond / Ubuntu Mono are the **Suede archive**; TW uses archived Alchemion / Fratelli. The type scale below is a shared utility inventory, not a direction to substitute Suede faces for current Louchi.
 
 **Type scale** (px / line-height / letter-spacing) and matching utility classes:
 
@@ -155,7 +160,7 @@ Additional utility classes available: `type-heading-sm`, `type-body-md`, `type-l
 
 ---
 
-## 3. Logos
+## 3. Logos (current sigil and Suede archive)
 
 The **crossed-sword logomark** is the durable RaidGuild identifier. Rules:
 
@@ -191,7 +196,7 @@ The **crossed-sword logomark** is the durable RaidGuild identifier. Rules:
 | `symbol-m800-s100.svg` | Moloch 800 symbol on Scroll 100 background | `{LIVE}/assets/logos/symbol-m800-s100.svg` |
 | `symbol-s100-s700.svg` | Scroll 100 symbol on Scroll 700 background | `{LIVE}/assets/logos/symbol-s100-s700.svg` |
 
-**Quick pick:** canonical identity → `symbol-black.svg`. For a preserved Suede lockup on light backgrounds use `full-m500.svg` or `full-m800.svg`; on dark backgrounds use `full-s100.svg`.
+**Quick pick:** for the current website lockup, use `/images/icons/venture/ico-logo.svg` as the circular sigil beside stacked `RAID` / `GUILD` Ubuntu Mono text. `symbol-black.svg` remains the durable crossed-swords master. For a preserved Suede lockup on light backgrounds use `full-m500.svg` or `full-m800.svg`; on dark backgrounds use `full-s100.svg`.
 
 ---
 
@@ -239,7 +244,7 @@ Mystical, transformative symbols evoking the spiritual side of the craft. URL pa
 
 ---
 
-## 5. Illustrations
+## 5. Illustrations (current imagery and Suede archive)
 
 Illustration libraries are reign-specific:
 
@@ -294,7 +299,19 @@ Every scene exists in all 4 palettes, both tones, and as full + thumbnail (= 16 
 
 ## 6. Fonts
 
-Download from `{LIVE}/fonts/` (GitHub: <https://github.com/raid-guild/brand/tree/main/public/fonts>). **URL = `{LIVE}/fonts/<File>`** for every file below.
+Current Louchi files are served from `{LIVE}/fonts/` (GitHub: <https://github.com/raid-guild/brand/tree/main/public/fonts>). The Venture Beyond Latin subsets are licensed under [SIL OFL 1.1](https://www.brand.raidguild.org/fonts/venture-beyond/OFL.txt), with checksums at `{LIVE}/fonts/venture-beyond/SHA256SUMS`.
+
+| Current file | Use | URL |
+| --- | --- | --- |
+| `VentureBeyond-Latin.woff2` | Upright display | `{LIVE}/fonts/venture-beyond/VentureBeyond-Latin.woff2` |
+| `VentureBeyond-Italic-Latin.woff2` | Native italic display | `{LIVE}/fonts/venture-beyond/VentureBeyond-Italic-Latin.woff2` |
+| `VentureBeyond-Retalic-Latin.woff2` | Upright reverse-slant display | `{LIVE}/fonts/venture-beyond/VentureBeyond-Retalic-Latin.woff2` |
+| `Ubuntu-Variable.ttf` | Body 400/500/700 | `{LIVE}/fonts/Ubuntu-Variable.ttf` |
+| `Ubuntu-Italic-Variable.ttf` | Native italic body | `{LIVE}/fonts/Ubuntu-Italic-Variable.ttf` |
+| `UbuntuMono-Regular.ttf` | Utility 400 | `{LIVE}/fonts/UbuntuMono-Regular.ttf` |
+| `UbuntuMono-Bold.ttf` | Utility 700 | `{LIVE}/fonts/UbuntuMono-Bold.ttf` |
+
+The following seven files are **Suede archive fonts**, retained for opt-in historical work.
 
 | File | Family / weight | URL |
 | --- | --- | --- |
@@ -306,13 +323,13 @@ Download from `{LIVE}/fonts/` (GitHub: <https://github.com/raid-guild/brand/tree
 | `EBGaramond-VariableFont_wght.ttf` | EB Garamond (variable weight) | `{LIVE}/fonts/EBGaramond-VariableFont_wght.ttf` |
 | `EBGaramond-Italic-VariableFont_wght.ttf` | EB Garamond Italic (variable weight) | `{LIVE}/fonts/EBGaramond-Italic-VariableFont_wght.ttf` |
 
-Ubuntu Mono is loaded from Google Fonts (no local file needed).
+The local Ubuntu Mono files above avoid a Google Fonts runtime dependency.
 
 ---
 
 ## 7. Social avatars
 
-Square 400×400 PNG avatars for social profiles. Folder: `{LIVE}/assets/social/`
+Archived Suede square 400×400 PNG avatars for social profiles. They are not the current website avatar recommendation. Folder: `{LIVE}/assets/social/`
 
 | File | Use | URL |
 | --- | --- | --- |
@@ -324,7 +341,7 @@ Square 400×400 PNG avatars for social profiles. Folder: `{LIVE}/assets/social/`
 
 ## 8. Full brand guidelines (PDF)
 
-The complete human-facing brand guidelines (2024 Q4 Refresh):
+Historical 2024 Q4 Refresh guidelines. They do not describe the current Venture Beyond system:
 
 - `{LIVE}/assets/RaidGuild_brand_guidelines.pdf` (~5.7 MB)
 - Raw: `{RAW}/assets/RaidGuild_brand_guidelines.pdf`
@@ -333,11 +350,11 @@ The complete human-facing brand guidelines (2024 Q4 Refresh):
 
 ## 9. Agent quick-start checklist
 
-1. **Logo:** use `full-m500.svg`/`full-m800.svg` on light, `full-s100.svg` on dark. Never use the wordmark alone.
-2. **Colors:** background `#F9F7E7` (Scroll 100), text `#29100A` (Moloch 800), primary/CTA `#BD482D` (Moloch 500). Full scales in §2.1.
-3. **Type:** Mazius Display for headlines, EB Garamond for body, Ubuntu Mono for code. Download fonts from §6.
-4. **Icons:** SVGs under `/assets/icon/{8bit,dd,magic}/`. Color with `fill`/`stroke`. Prefer over emoji.
-5. **Illustrations:** build URLs via the §5.1 template; keep aspect ratios; pair with brand colors.
+1. **Logo:** use the current circular `/images/icons/venture/ico-logo.svg` sigil beside stacked `RAID` / `GUILD` in Ubuntu Mono. Keep `/assets/logos/symbol-black.svg` as the durable master mark. Suede full wordmarks in §3 are archive options only.
+2. **Colors:** use cream `#EFE9D7`, pink `#EE3C78`, lime `#D7E34D`, navy `#191E4E`, dark green `#102D2C`, and cyan `#B8E0DF`; night raised surfaces use `#252A61`. Prefer semantic tokens in code. The Moloch/Scroll scales in §2.1 are Suede archive values.
+3. **Type:** Venture Beyond Extended display, Ubuntu body, Ubuntu Mono utility. Pair Retalic 900 and native Italic 900 for major two-line headings, with zero tracking and no synthesis. Download current fonts from §6.
+4. **Icons:** use current `/images/icons/venture/` SVGs where the website does; the `/assets/icon/{8bit,dd,magic}/` library is historical or component-specific.
+5. **Illustrations:** follow current website imagery mirrored in `/images/neo/`. The §5.1 URL template describes the Suede archive.
 6. **Deeper dev guidance / components:** see `AGENTS.md` and `docs/ui-components.md` in the repo.
 
 ---

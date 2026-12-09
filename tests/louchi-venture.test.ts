@@ -51,28 +51,27 @@ test("Venture Beyond web subsets ship pinned, licensed and active", () => {
   };
   const css = readFileSync("src/app/globals.css", "utf8");
   const packageCss = readFileSync("packages/brand-system/src/fonts.css", "utf8");
+  assert.match(css, /@import "@raidguild\/brand-system\/fonts\.css";/, "guide must load the shared font faces");
   for (const [file, expectedHash] of Object.entries(subsets)) {
     const path = `public/fonts/venture-beyond/${file}`;
     assert.equal(createHash("sha256").update(readFileSync(path)).digest("hex"), expectedHash, `${file} must match its pinned build`);
-    assert.ok(css.includes(`/fonts/venture-beyond/${file}`), `${file} must be active in the guide`);
     assert.ok(packageCss.includes(`./fonts/venture-beyond/${file}`), `${file} must be declared for package consumers`);
   }
   assert.match(readFileSync("public/fonts/venture-beyond/OFL.txt", "utf8"), /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.match(readFileSync("typography/venture-beyond/LICENSE/OFL.txt", "utf8"), /Omnibus-Type/);
-  assert.match(css, /font-family: "Venture Beyond Retalic"/);
+  assert.match(packageCss, /font-family: "Venture Beyond Retalic"/);
   for (const face of ["Venture Beyond Extended", "Venture Beyond Retalic Extended"]) {
-    assert.match(css, new RegExp(`font-family: "${face}";[^}]*font-stretch: 125%;[^}]*size-adjust: 105\\.4%`));
     assert.match(packageCss, new RegExp(`font-family: "${face}";[^}]*font-stretch: 125%;[^}]*size-adjust: 105\\.4%`));
   }
-  for (const source of [css, packageCss]) {
+  for (const source of [packageCss]) {
     const extendedFaces = [...source.matchAll(/@font-face\s*\{[^}]*font-family: "Venture Beyond Extended";[^}]*\}/g)].map(([face]) => face);
     assert.equal(extendedFaces.length, 2, "Extended upright and native italic must both ship");
     assert.ok(extendedFaces.some((face) => /font-style: normal;/.test(face)), "Extended upright face must ship");
     assert.ok(extendedFaces.some((face) => /font-style: italic;/.test(face)), "Extended italic face must ship");
     assert.ok(extendedFaces.every((face) => /font-stretch: 125%;/.test(face) && /size-adjust: 105\.4%;/.test(face)));
   }
-  assert.match(css, /Ubuntu-Variable\.ttf"\) format\("truetype"\); font-weight: 100 800;/);
-  assert.match(css, /Ubuntu-Italic-Variable\.ttf"\) format\("truetype"\); font-weight: 100 800;/);
+  assert.match(packageCss, /Ubuntu-Variable\.ttf"\) format\("truetype"\);[\s\S]*?font-weight: 100 800;/);
+  assert.match(packageCss, /Ubuntu-Italic-Variable\.ttf"\) format\("truetype"\);[\s\S]*?font-weight: 100 800;/);
   assert.doesNotMatch(css, /Grinder-Refined/);
 });
 

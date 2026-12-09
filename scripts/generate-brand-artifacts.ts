@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import { BRAND_SYSTEM } from "../src/brand/system";
+import { BRAND_SYSTEM, suedePalette, suedeSemantic } from "../src/brand/system";
 
 const ROOT = resolve(process.cwd());
 const CHECK_MODE = process.argv.includes("--check");
@@ -22,32 +22,28 @@ function generateTokenCss() {
     renderCssBlock(":root", BRAND_SYSTEM.baseTokens),
   ];
 
+  const archiveBase = { ...suedePalette, ...suedeSemantic };
   for (const reign of BRAND_SYSTEM.reigns) {
-    blocks.push(renderCssBlock(`[data-brand-reign="${reign.id}"]`, reign.tokens));
-
-    if (reign.id === "tw") {
-      blocks.push(
-        renderCssBlock(`[data-brand-reign="tw"] body`, {
-          "--font-display": '"RG Alchemion", Arial, sans-serif',
-          "--font-body": '"RG Fratelli", Arial, sans-serif',
-        }),
-      );
-    }
-  }
-
-  blocks.push(
-    renderCssBlock(".dark", {
-      "--background": "var(--moloch-800)",
-      "--foreground": "var(--scroll-100)",
-    }),
-  );
-
-  for (const reign of BRAND_SYSTEM.reigns) {
-    if (reign.darkTokens) {
-      blocks.push(
-        renderCssBlock(`.dark[data-brand-reign="${reign.id}"]`, reign.darkTokens),
-      );
-    }
+    const baseline = reign.id === BRAND_SYSTEM.defaultReign ? BRAND_SYSTEM.baseTokens : archiveBase;
+    const tokens = {
+      ...baseline,
+      ...reign.tokens,
+      // Public font aliases must resolve on each scope. Inherited aliases keep
+      // the current reign's computed family when an archive is nested inside it.
+      "--font-display": "var(--brand-font-display)",
+      "--font-body": "var(--brand-font-body)",
+      "--font-mono": "var(--brand-font-mono)",
+      "--font-retalic": "var(--brand-font-retalic)",
+    };
+    blocks.push(renderCssBlock(`[data-brand-reign="${reign.id}"]`, tokens));
+    const darkBase = reign.id === BRAND_SYSTEM.defaultReign
+      ? { "--background": "#191e4e", "--foreground": "#efe9d7", "--card": "#252a61", "--card-foreground": "#efe9d7" }
+      : { "--background": "var(--moloch-800)", "--foreground": "var(--scroll-100)", "--card": "var(--moloch-800)", "--card-foreground": "var(--scroll-100)" };
+    blocks.push(renderCssBlock(`.dark[data-brand-reign="${reign.id}"], [data-brand-reign="${reign.id}"].dark`, {
+      ...Object.fromEntries(Object.entries(tokens).filter(([name]) => ["--background", "--foreground", "--card", "--card-foreground", "--popover", "--popover-foreground", "--primary", "--primary-foreground", "--secondary", "--secondary-foreground", "--muted", "--muted-foreground", "--accent", "--accent-foreground", "--border", "--input", "--ring", "--sidebar", "--sidebar-foreground", "--sidebar-primary", "--sidebar-primary-foreground", "--sidebar-accent", "--sidebar-accent-foreground", "--sidebar-border", "--sidebar-ring", "--reign-deep", "--reign-field", "--reign-highlight"].includes(name))),
+      ...darkBase,
+      ...reign.darkTokens,
+    }));
   }
 
   return `${blocks.join("\n\n")}\n`;
@@ -93,12 +89,13 @@ function colorScale(prefix: "moloch" | "scroll" | "neutral") {
   return Object.fromEntries(
     suffixes.map((suffix) => [
       suffix,
-      BRAND_SYSTEM.baseTokens[`--${prefix}-${suffix}`].toUpperCase(),
+      BRAND_SYSTEM.reigns.find((reign) => reign.id === "suede")!.tokens[`--${prefix}-${suffix}`].toUpperCase(),
     ]),
   );
 }
 
 function generatePublicManifest() {
+  const current = BRAND_SYSTEM.reigns.find((reign) => reign.id === BRAND_SYSTEM.defaultReign)!;
   const { illustrations } = BRAND_SYSTEM.assets;
   const sceneCount = Object.values(illustrations.scenesBySize)
     .reduce((total, collection) => total + collection.scenes.length, 0);
@@ -160,20 +157,21 @@ function generatePublicManifest() {
         practices: BRAND_SYSTEM.practices,
       },
       colors: {
-        note: "Semantic tokens are remapped by data-brand-reign. Moloch and Scroll retain compatibility names while their values follow the selected reign.",
-        louchi: BRAND_SYSTEM.reigns[0].palette.map(({ name, value, role }) => ({ name, hex: value.toUpperCase(), role })),
-        primary: BRAND_SYSTEM.reigns[0].palette.map(({ name, value, role }) => ({
+        note: "The current website uses cream, pink, lime, navy, dark green, cyan, and raised navy. Moloch and Scroll are compatibility scales; their named archive values belong to Suede.",
+        louchi: current.palette.map(({ name, value, role }) => ({ name, hex: value.toUpperCase(), role })),
+        primary: current.palette.map(({ name, value, role }) => ({
           name,
           hex: value.toUpperCase(),
           role,
         })),
+        archiveScalesOwner: "suede",
         scales: {
           moloch: colorScale("moloch"),
           scroll: colorScale("scroll"),
           neutral: colorScale("neutral"),
         },
-        semanticLight: BRAND_SYSTEM.reigns[0].tokens,
-        semanticDark: BRAND_SYSTEM.reigns[0].darkTokens,
+        semanticLight: current.tokens,
+        semanticDark: current.darkTokens,
       },
       typography: {
         reigns: Object.fromEntries(
@@ -205,6 +203,14 @@ function generatePublicManifest() {
     },
     components: BRAND_SYSTEM.components,
     assets: {
+      currentWebsite: {
+        ...BRAND_SYSTEM.assets.currentWebsite,
+        websiteUrl: "https://www.raidguild.org/",
+        logoUrl: `${LIVE_BASE_URL}${BRAND_SYSTEM.assets.currentWebsite.logo}`,
+        artworkUrls: BRAND_SYSTEM.assets.currentWebsite.artwork.map((path) => `${LIVE_BASE_URL}${path}`),
+        typography: ["Venture Beyond Extended", "Venture Beyond Retalic Extended", "Ubuntu", "Ubuntu Mono"],
+        palette: current.palette.map(({ name, value, role }) => ({ name, hex: value.toUpperCase(), role })),
+      },
       logos: {
         format: "svg",
         folder: `${LIVE_BASE_URL}/assets/logos/`,
@@ -231,6 +237,7 @@ function generatePublicManifest() {
         },
       },
       illustrations: {
+        ownership: "suede",
         format: "webp",
         folder: `${LIVE_BASE_URL}/assets/webp/`,
         totalFiles,
@@ -256,10 +263,12 @@ function generatePublicManifest() {
         folder: `${LIVE_BASE_URL}/fonts/`,
         items: BRAND_SYSTEM.assets.fonts.map((font) => ({
           ...font,
+          ownership: font.file.startsWith("venture-beyond/") || font.family === "Ubuntu" || font.family === "Ubuntu Mono" ? "current-and-archive" : font.family === "Afacad Flux" ? "archive-support" : "suede",
           url: `${LIVE_BASE_URL}/fonts/${font.file}`,
         })),
       },
       social: {
+        ownership: "suede",
         format: "png",
         dimensions: "400x400",
         folder: `${LIVE_BASE_URL}/assets/social/`,
@@ -270,6 +279,7 @@ function generatePublicManifest() {
       },
       guidelinesPdf: {
         format: "pdf",
+        ownership: "suede",
         ...BRAND_SYSTEM.assets.guidelinesPdf,
         url: `${LIVE_BASE_URL}/assets/${BRAND_SYSTEM.assets.guidelinesPdf.file}`,
         rawUrl: `https://raw.githubusercontent.com/raid-guild/brand/main/public/assets/${BRAND_SYSTEM.assets.guidelinesPdf.file}`,
@@ -298,6 +308,8 @@ function generateMarkdownReference() {
 
 async function validateCriticalLocalAssets() {
   const paths = [
+    `public${BRAND_SYSTEM.assets.currentWebsite.logo}`,
+    ...BRAND_SYSTEM.assets.currentWebsite.artwork.map((path) => `public${path}`),
     ...BRAND_SYSTEM.assets.logos.map((asset) => `public/assets/logos/${asset.file}`),
     ...BRAND_SYSTEM.assets.fonts.flatMap((asset) => [
       `public/fonts/${asset.file}`,

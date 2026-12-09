@@ -25,18 +25,21 @@ export interface ThemeProviderProps {
   children: React.ReactNode;
   defaultAppearance?: ThemeAppearance;
   defaultReign?: BrandReignId;
+  persistSelection?: boolean;
 }
 
 export function ThemeProvider({
   children,
   defaultAppearance = "light",
   defaultReign = DEFAULT_BRAND_REIGN,
+  persistSelection = true,
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<ThemeAppearance>(defaultAppearance);
   const [brandReignId, setBrandReignId] =
     useState<BrandReignId>(defaultReign);
 
   useEffect(() => {
+    if (!persistSelection) return;
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "light" || savedTheme === "dark") {
       setTheme(savedTheme);
@@ -46,7 +49,7 @@ export function ThemeProvider({
     if (isBrandReignId(savedReign)) {
       setBrandReignId(savedReign);
     }
-  }, []);
+  }, [persistSelection]);
 
   useEffect(() => {
     // Apply theme to document
@@ -55,13 +58,13 @@ export function ThemeProvider({
     root.classList.add(theme);
 
     // Save to localStorage
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+    if (persistSelection) localStorage.setItem("theme", theme);
+  }, [theme, persistSelection]);
 
   useEffect(() => {
     document.documentElement.dataset.brandReign = brandReignId;
-    localStorage.setItem(BRAND_REIGN_STORAGE_KEY, brandReignId);
-  }, [brandReignId]);
+    if (persistSelection) localStorage.setItem(BRAND_REIGN_STORAGE_KEY, brandReignId);
+  }, [brandReignId, persistSelection]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));

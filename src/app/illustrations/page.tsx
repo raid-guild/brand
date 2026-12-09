@@ -41,8 +41,8 @@ export default function IllustrationsPage() {
         illustration.kind,
       ),
   );
-  const appearances = isLouchi ? BRAND_SYSTEM.reigns[0].appearances : null;
-  const motion = isLouchi ? BRAND_SYSTEM.reigns[0].motion : null;
+  const appearances = isLouchi ? BRAND_SYSTEM.reigns.find((reign) => reign.id === BRAND_SYSTEM.defaultReign)!.appearances : null;
+  const motion = isLouchi ? BRAND_SYSTEM.reigns.find((reign) => reign.id === BRAND_SYSTEM.defaultReign)!.motion : null;
 
   return (
     <div className="container-custom py-16">

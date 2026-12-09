@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BRAND_REIGNS } from "@/lib/brand-reigns";
+import { expect, within } from "storybook/test";
 
 function BrandTokens() {
   return (
@@ -78,8 +79,8 @@ export const ReignAppearanceMatrix: Story = {
             className={`${appearance} rounded-lg border border-border bg-background p-6 text-foreground`}
           >
             <p className="type-label text-primary">{reign.steward} · {appearance}</p>
-            <h2 className="type-heading-md mt-2">Semantic surface</h2>
-            <p className="type-body-md mt-3 text-muted-foreground">
+            <h2 className="type-heading-md font-display mt-2">Semantic surface</h2>
+            <p className="type-body-md font-body mt-3 text-muted-foreground">
               Background, foreground, primary, muted, border, and typography
               resolve together for this visual baseline.
             </p>
@@ -92,4 +93,40 @@ export const ReignAppearanceMatrix: Story = {
       )}
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const expected = {
+      louchi: { light: "rgb(239, 233, 215)", dark: "rgb(25, 30, 78)", display: "Venture Beyond Extended", body: "Ubuntu" },
+      suede: { light: "rgb(249, 247, 231)", dark: "rgb(41, 16, 10)", display: "Mazius Display", body: "EB Garamond" },
+      tw: { light: "rgb(168, 69, 44)", dark: "rgb(41, 16, 10)", display: "RG Alchemion", body: "RG Fratelli" },
+      ven: { light: "rgb(0, 0, 0)", dark: "rgb(0, 0, 0)", display: "Mazius Display", body: "EB Garamond" },
+    } as const;
+    const root = document.documentElement;
+    const originalAppearance = root.classList.contains("dark") ? "dark" : "light";
+    try {
+      for (const outerAppearance of ["light", "dark"] as const) {
+        root.classList.remove("light", "dark");
+        root.classList.add(outerAppearance);
+        for (const [reign, modes] of Object.entries(expected)) {
+          for (const appearance of ["light", "dark"] as const) {
+            const article = canvasElement.querySelector<HTMLElement>(`article[data-brand-reign="${reign}"].${appearance}`);
+            await expect(article).toBeInTheDocument();
+            await expect(getComputedStyle(article!).backgroundColor).toBe(modes[appearance]);
+            if (reign === "louchi" && appearance === "dark") {
+              await expect(getComputedStyle(article!).getPropertyValue("--accent").trim()).toBe("#b8e0df");
+              await expect(getComputedStyle(article!).getPropertyValue("--ring").trim()).toBe("#b8e0df");
+            }
+            const headingStyle = getComputedStyle(within(article!).getByRole("heading"));
+            await expect(headingStyle.fontFamily).toContain(modes.display);
+            if (reign === "louchi") await expect(headingStyle.fontWeight).toBe("700");
+            await expect(getComputedStyle(within(article!).getByText(/Background, foreground/)).fontFamily).toContain(modes.body);
+          }
+        }
+      }
+    } finally {
+      root.classList.remove("light", "dark");
+      root.classList.add(originalAppearance);
+    }
+    await expect(canvas.getAllByText("Semantic surface").length).toBeGreaterThan(0);
+  },
 };
